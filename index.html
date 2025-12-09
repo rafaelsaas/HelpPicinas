@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help Piscinas | Manutenção Mensal de Piscinas em Lucas do Rio Verde</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            color: #1a5f7a;
+            margin-bottom: 1rem;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1a5f7a 0%, #2a8eb5 100%);
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+        }
+        
+        .logo-text h1 {
+            font-size: 1.8rem;
+            color: white;
+            margin-bottom: 5px;
+        }
+        
+        .logo-text p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .contact-header {
+            text-align: right;
+        }
+        
+        .contact-header .phone {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .contact-header .whatsapp-btn {
+            background-color: #25D366;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .whatsapp-btn:hover {
+            background-color: #128C7E;
+            transform: translateY(-2px);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1575429198097-0414ec08e8cd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .hero h2 {
+            font-size: 2.8rem;
+            color: white;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+        
+        .cta-button {
+            background-color: #FF9F1C;
+            color: white;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+        
+        .cta-button:hover {
+            background-color: #e68a00;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Benefits */
+        .benefits {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background-color: #FF9F1C;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .benefit-card {
+            background-color: #f0f8ff;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s ease;
+            border-top: 5px solid #1a5f7a;
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .benefit-icon {
+            font-size: 3rem;
+            color: #1a5f7a;
+            margin-bottom: 20px;
+        }
+        
+        /* Services */
+        .services {
+            padding: 80px 0;
+            background-color: #f0f8ff;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .service-card {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .service-icon {
+            font-size: 2.5rem;
+            color: #1a5f7a;
+            margin-bottom: 15px;
+        }
+        
+        /* Plans */
+        .plans {
+            padding: 80px 0;
+            background-color: white;
+        }
+        
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .plan-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+        
+        .plan-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .plan-card.featured {
+            border: 3px solid #FF9F1C;
+            transform: scale(1.05);
+        }
+        
+        .plan-card.featured:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+        
+        .plan-badge {
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background-color: #FF9F1C;
+            color: white;
+            padding: 8px 30px;
+            transform: rotate(45deg);
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+        
+        .plan-header {
+            background-color: #1a5f7a;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .plan-header h3 {
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .plan-price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .plan-period {
+            opacity: 0.9;
+        }
+        
+        .plan-features {
+            padding: 30px;
+        }
+        
+        .plan-features ul {
+            list-style: none;
+        }
+        
+        .plan-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .plan-features li i {
+            color: #25D366;
+        }
+        
+        .plan-button {
+            display: block;
+            background-color: #1a5f7a;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            text-decoration: none;
+            font-weight: 700;
+            border: none;
+            width: 100%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+        
+        .plan-button:hover {
+            background-color: #0f4a63;
+        }
+        
+        .plan-card.featured .plan-button {
+            background-color: #FF9F1C;
+        }
+        
+        .plan-card.featured .plan-button:hover {
+            background-color: #e68a00;
+        }
+        
+        /* Contact Form */
+        .contact {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #1a5f7a 0%, #2a8eb5 100%);
+            color: white;
+        }
+        
+        .contact .section-title h2 {
+            color: white;
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .contact-form {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .contact-form h3 {
+            color: #1a5f7a;
+            margin-bottom: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 600;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: #1a5f7a;
+            outline: none;
+        }
+        
+        .submit-btn {
+            background-color: #FF9F1C;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+        
+        .submit-btn:hover {
+            background-color: #e68a00;
+        }
+        
+        .contact-info h3 {
+            color: white;
+            margin-bottom: 20px;
+        }
+        
+        .contact-info ul {
+            list-style: none;
+        }
+        
+        .contact-info li {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .contact-info i {
+            font-size: 1.5rem;
+            color: #FF9F1C;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #0f4a63;
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo h3 {
+            color: white;
+            margin-bottom: 15px;
+        }
+        
+        .footer-links h4, .footer-services h4 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-links ul, .footer-services ul {
+            list-style: none;
+        }
+        
+        .footer-links li, .footer-services li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a, .footer-services a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover, .footer-services a:hover {
+            color: #FF9F1C;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .plan-card.featured {
+                transform: scale(1);
+            }
+            
+            .plan-card.featured:hover {
+                transform: translateY(-10px);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .contact-header {
+                text-align: center;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero {
+                padding: 60px 0;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .benefits, .services, .plans, .contact {
+                padding: 60px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-swimming-pool"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>HELP PISCINAS</h1>
+                        <p>Limpeza e manutenção profissional em Lucas do Rio Verde</p>
+                    </div>
+                </div>
+                <div class="contact-header">
+                    <div class="phone">
+                        <i class="fas fa-phone-alt"></i> (65) 99999-9999
+                    </div>
+                    <a href="https://wa.me/5565999999999?text=Olá! Gostaria de informações sobre os planos de manutenção mensal" class="whatsapp-btn" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Fale pelo WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>SUA PISCINA SEMPRE PRONTA PARA O USO!</h2>
+            <p>Assine um de nossos planos de manutenção mensal e tenha sua piscina sempre limpa, tratada e segura para sua família. Serviço especializado em Lucas do Rio Verde - MT.</p>
+            <a href="#planos" class="cta-button">
+                <i class="fas fa-calendar-check"></i> CONHEÇA NOSSOS PLANOS
+            </a>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits">
+        <div class="container">
+            <div class="section-title">
+                <h2>VANTAGENS DA MANUTENÇÃO MENSAL</h2>
+                <p>Por que assinar um plano de manutenção com a Help Piscinas?</p>
+            </div>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Economia de Tempo</h3>
+                    <p>Você não precisa se preocupar com a limpeza e tratamento da água. Nossa equipe cuida de tudo para você.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-hand-holding-usd"></i>
+                    </div>
+                    <h3>Economia Financeira</h3>
+                    <p>Com nossos planos você paga um valor fixo mensal, sem surpresas. Muito mais econômico que serviços avulsos.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Segurança e Qualidade</h3>
+                    <p>Profissionais treinados, produtos de qualidade e equipamentos adequados para o melhor resultado.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3>Visitas Programadas</h3>
+                    <p>Agendamos visitas regulares conforme sua necessidade para manter sua piscina sempre em perfeito estado.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>SERVIÇOS INCLUÍDOS</h2>
+                <p>Além da limpeza e tratamento, oferecemos estes serviços especializados</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-filter"></i>
+                    </div>
+                    <h3>Conserto e Troca de Areia de Filtros</h3>
+                    <p>Manutenção completa do sistema de filtragem para garantir água cristalina.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3>Conserto de Bombas e Motores</h3>
+                    <p>Reparo e manutenção de todo o sistema de circulação da água.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-thermometer-half"></i>
+                    </div>
+                    <h3>Instalação de Aquecedores</h3>
+                    <p>Sistemas de aquecimento solar e elétrico para prolongar o uso da piscina.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3>Conserto e Troca de Lâmpadas</h3>
+                    <p>Substituição e reparo de iluminação subaquática para maior segurança.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-paint-roller"></i>
+                    </div>
+                    <h3>Reforma e Pintura de Piscinas</h3>
+                    <p>Reformas completas em piscinas de fibra para renovar sua aparência.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-tint"></i>
+                    </div>
+                    <h3>Detecção de Vazamentos</h3>
+                    <p>Identificação e reparo de vazamentos com equipamentos especializados.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Plans Section -->
+    <section class="plans" id="planos">
+        <div class="container">
+            <div class="section-title">
+                <h2>PLANOS DE MANUTENÇÃO MENSAL</h2>
+                <p>Escolha o plano ideal para a sua piscina</p>
+            </div>
+            <div class="plans-grid">
+                <!-- Plano Básico -->
+                <div class="plan-card">
+                    <div class="plan-header">
+                        <h3>PLANO BÁSICO</h3>
+                        <div class="plan-price">R$ 149<span>/mês</span></div>
+                        <div class="plan-period">Para piscinas residenciais pequenas</div>
+                    </div>
+                    <div class="plan-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Limpeza semanal (4x ao mês)</li>
+                            <li><i class="fas fa-check"></i> Tratamento químico da água</li>
+                            <li><i class="fas fa-check"></i> Aspiração e escovação</li>
+                            <li><i class="fas fa-check"></i> Limpeza de bordas</li>
+                            <li><i class="fas fa-check"></i> Ajuste de pH e cloro</li>
+                            <li><i class="fas fa-times"></i> Manutenção de equipamentos</li>
+                            <li><i class="fas fa-times"></i> Serviços extras inclusos</li>
+                        </ul>
+                    </div>
+                    <a href="#contato" class="plan-button">ASSINAR AGORA</a>
+                </div>
+                
+                <!-- Plano Premium -->
+                <div class="plan-card featured">
+                    <div class="plan-badge">MAIS POPULAR</div>
+                    <div class="plan-header">
+                        <h3>PLANO PREMIUM</h3>
+                        <div class="plan-price">R$ 249<span>/mês</span></div>
+                        <div class="plan-period">Para piscinas residenciais médias/grandes</div>
+                    </div>
+                    <div class="plan-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Limpeza semanal (4x ao mês)</li>
+                            <li><i class="fas fa-check"></i> Tratamento químico completo</li>
+                            <li><i class="fas fa-check"></i> Aspiração e escovação</li>
+                            <li><i class="fas fa-check"></i> Limpeza profunda de bordas</li>
+                            <li><i class="fas fa-check"></i> Controle completo da água</li>
+                            <li><i class="fas fa-check"></i> Inspeção de equipamentos</li>
+                            <li><i class="fas fa-check"></i> 1 serviço extra por mês*</li>
+                        </ul>
+                    </div>
+                    <a href="#contato" class="plan-button">ASSINAR AGORA</a>
+                </div>
+                
+                <!-- Plano Master -->
+                <div class="plan-card">
+                    <div class="plan-header">
+                        <h3>PLANO MASTER</h3>
+                        <div class="plan-price">R$ 399<span>/mês</span></div>
+                        <div class="plan-period">Para piscinas grandes e com muitos acessórios</div>
+                    </div>
+                    <div class="plan-features">
+                        <ul>
+                            <li><i class="fas fa-check"></i> Limpeza 2x por semana (8x ao mês)</li>
+                            <li><i class="fas fa-check"></i> Tratamento químico premium</li>
+                            <li><i class="fas fa-check"></i> Aspiração robótica (quando disponível)</li>
+                            <li><i class="fas fa-check"></i> Limpeza completa da área</li>
+                            <li><i class="fas fa-check"></i> Controle avançado da água</li>
+                            <li><i class="fas fa-check"></i> Manutenção preventiva de equipamentos</li>
+                            <li><i class="fas fa-check"></i> 2 serviços extras por mês*</li>
+                        </ul>
+                    </div>
+                    <a href="#contato" class="plan-button">ASSINAR AGORA</a>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 30px; font-style: italic;">*Serviços extras: troca de areia do filtro, conserto de lâmpadas, pequenos reparos, etc. Consulte condições.</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contato">
+        <div class="container">
+            <div class="section-title">
+                <h2>SOLICITE UM ORÇAMENTO</h2>
+                <p>Entre em contato e vamos encontrar o melhor plano para sua piscina</p>
+            </div>
+            <div class="contact-container">
+                <div class="contact-form">
+                    <h3>Preencha o formulário</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Nome completo</label>
+                            <input type="text" id="name" class="form-control" placeholder="Seu nome" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Telefone/WhatsApp</label>
+                            <input type="tel" id="phone" class="form-control" placeholder="(65) 99999-9999" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">E-mail</label>
+                            <input type="email" id="email" class="form-control" placeholder="seuemail@exemplo.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="plan">Plano de interesse</label>
+                            <select id="plan" class="form-control" required>
+                                <option value="">Selecione um plano</option>
+                                <option value="basico">Plano Básico (R$ 149/mês)</option>
+                                <option value="premium">Plano Premium (R$ 249/mês)</option>
+                                <option value="master">Plano Master (R$ 399/mês)</option>
+                                <option value="outro">Ainda não sei / Outro</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Mensagem adicional (opcional)</label>
+                            <textarea id="message" class="form-control" rows="4" placeholder="Informações sobre sua piscina (tamanho, tipo, problemas atuais)"></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-paper-plane"></i> ENVIAR SOLICITAÇÃO
+                        </button>
+                    </form>
+                </div>
+                <div class="contact-info">
+                    <h3>Outras formas de contato</h3>
+                    <ul>
+                        <li>
+                            <i class="fas fa-phone-alt"></i>
+                            <div>
+                                <strong>Telefone</strong>
+                                <p>(65) 99999-9999</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fab fa-whatsapp"></i>
+                            <div>
+                                <strong>WhatsApp</strong>
+                                <p>(65) 99999-9999</p>
+                                <a href="https://wa.me/5565999999999?text=Olá! Gostaria de informações sobre os planos de manutenção mensal" class="whatsapp-btn" target="_blank" style="padding: 8px 15px; margin-top: 5px; display: inline-block;">Enviar mensagem</a>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong>Atendemos em</strong>
+                                <p>Lucas do Rio Verde - MT e região</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <strong>Horário de atendimento</strong>
+                                <p>Segunda a Sábado: 7h às 19h</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h3>HELP PISCINAS</h3>
+                    <p>Especializada em limpeza, manutenção e reforma de piscinas em Lucas do Rio Verde - MT. Serviços de qualidade com garantia e profissionalismo.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="#planos">Planos de Manutenção</a></li>
+                        <li><a href="#contato">Solicitar Orçamento</a></li>
+                        <li><a href="#servicos">Nossos Serviços</a></li>
+                    </ul>
+                </div>
+                <div class="footer-services">
+                    <h4>Nossos Serviços</h4>
+                    <ul>
+                        <li><a href="#">Limpeza e Tratamento</a></li>
+                        <li><a href="#">Instalação de Aquecedores</a></li>
+                        <li><a href="#">Conserto de Bombas e Motores</a></li>
+                        <li><a href="#">Reforma de Piscinas</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Help Piscinas - Todos os direitos reservados. | Lucas do Rio Verde - MT</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Form submission handler
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const email = document.getElementById('email').value;
+            const plan = document.getElementById('plan').value;
+            const message = document.getElementById('message').value;
+            
+            // In a real application, you would send this data to a server
+            // For demonstration, we'll show a success message
+            alert(`Obrigado, ${name}! Sua solicitação foi enviada com sucesso. Entraremos em contato em até 24 horas para finalizar sua assinatura.`);
+            
+            // Reset form
+            document.getElementById('contactForm').reset();
+            
+            // In a real scenario, you might want to redirect or send data to a backend
+            // window.location.href = "obrigado.html";
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Plan highlighting on scroll
+        window.addEventListener('scroll', function() {
+            const plansSection = document.getElementById('planos');
+            const planCards = document.querySelectorAll('.plan-card');
+            
+            const sectionTop = plansSection.offsetTop;
+            const sectionHeight = plansSection.offsetHeight;
+            const scrollPosition = window.scrollY + window.innerHeight;
+            
+            // If we're in the plans section
+            if(scrollPosition > sectionTop && window.scrollY < sectionTop + sectionHeight) {
+                planCards.forEach(card => {
+                    card.style.boxShadow = '0 15px 35px rgba(0, 0, 0, 0.15)';
+                });
+            } else {
+                planCards.forEach(card => {
+                    card.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.1)';
+                });
+            }
+        });
+    </script>
+</body>
+</html>
